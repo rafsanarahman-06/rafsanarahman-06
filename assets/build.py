@@ -56,3 +56,49 @@ def orbit(name, w, k):
 
 orbit("orbit.svg", 500, 1)
 orbit("orbit-mobile.svg", 420, .84)
+
+# Neofetch-style card, "right now" panel and footer
+def avatar_art():
+    try:
+        from PIL import Image
+        im = Image.open(OUT / "avatar.png").convert("L").resize((34, 20))
+        ramp = " .:-=+*#%@"
+        return ["".join(ramp[im.getpixel((x, y)) * 9 // 255] for x in range(34)) for y in range(20)]
+    except Exception:
+        return None
+
+INFO = [("Name", "Rafsana Rahman"), ("Role", "SE student"), ("Frontend", "React, Next.js"),
+        ("Styling", "Tailwind CSS"), ("Backend", "Express"), ("Database", "MongoDB"),
+        ("Also", "Java, Python"), ("Project", "BookNook")]
+def neofetch(name, w, side):
+    art = avatar_art() if side else None
+    body, x = "", 24
+    if side:
+        if art:
+            body += "".join(text(24, 62 + i * 12, s, 11, PURPLE, MONO, 'xml:space="preserve"') for i, s in enumerate(art))
+        else:
+            body += f'<circle cx="150" cy="150" r="90" fill="none" stroke="{PURPLE}" stroke-width="3"/>' + text(150, 174, "RR", 68, TEAL, MONO, 'text-anchor="middle"')
+        x = 320
+    body += text(x, 46, "rafsana@github", 18, TEAL, MONO) + f'<path d="M{x} 60h200" stroke="{PURPLE}"/>'
+    for i, (k, v) in enumerate(INFO):
+        y = 90 + i * 28
+        body += text(x, y, k + ":", 16, PURPLE, MONO) + text(x + 110, y, v, 16, WHITE, MONO)
+    save(name, w, 312, "Profile card: " + ", ".join(f"{k} {v}" for k, v in INFO), "", body)
+
+neofetch("neofetch.svg", 900, True)
+neofetch("neofetch-mobile.svg", 420, False)
+
+NOW = [("Building", "SkillSwapClub, a Java app"), ("Practising", "Java"), ("Growing", "as a full-stack developer")]
+def now(name, w):
+    css = ".p{animation:p 3s ease-in-out infinite}@keyframes p{50%{opacity:.35}}"
+    body = ""
+    for i, (k, v) in enumerate(NOW):
+        y = 42 + i * 52
+        body += f'<circle class="p" style="animation-delay:-{i}s" cx="30" cy="{y-5}" r="6" fill="{TEAL}"/>' + text(52, y, k, 18, TEAL) + text(52, y + 22, v, 16)
+    save(name, w, 180, "Right now: " + "; ".join(f"{k} {v}" for k, v in NOW), css, body)
+
+now("now.svg", 900)
+now("now-mobile.svg", 420)
+
+for n, w in [("footer.svg", 900), ("footer-mobile.svg", 420)]:
+    save(n, w, 90, "Thanks for visiting", "", text(w / 2, 52, "Thanks for visiting", 22, TEAL, SANS, 'text-anchor="middle"'))
