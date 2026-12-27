@@ -3,9 +3,7 @@ from pathlib import Path
 from html import escape
 import math
 import re
-import base64
-from io import BytesIO
-from PIL import Image, ImageDraw, ImageFilter
+import profile_card
 
 HERE = Path(__file__).resolve().parent
 NAVY = '#0b1020'
@@ -76,45 +74,6 @@ def hero(name, mobile=False):
     save(name, w, h, 'Hi, I’m Rafsana Rahman — Software Engineering Student', b, defs, css)
 
 
-def portrait_art():
-    # Fit the supplied artwork without applying a second character filter.
-    im = Image.open(HERE / 'avatar.png').convert('RGBA')
-    im.thumbnail((700, 800), Image.Resampling.LANCZOS)
-    buffer = BytesIO()
-    im.save(buffer, format='PNG', optimize=True)
-    data = base64.b64encode(buffer.getvalue()).decode('ascii')
-    return (f'<image x="14" y="0" width="350" height="422" '
-            f'preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{data}"/>')
-
-
-def card(name, mobile=False, repos='14', contributions='72'):
-    w,h = (440, 710) if mobile else (1000, 470)
-    b = f'<rect width="{w}" height="{h}" rx="16" fill="{NAVY}"/><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="none" stroke="{LINE}"/>'
-    if mobile:
-        b += '<g transform="translate(43 8)">' + portrait_art() + '</g>'
-        x,y,step,labelw = 23, 427, 23, 105
-    else:
-        b += '<g transform="translate(24 23)">' + portrait_art() + '</g>'
-        b += f'<path d="M405 24v422" stroke="{LINE}" stroke-dasharray="3 6"/>'
-        x,y,step,labelw = 432, 44, 34, 157
-    b += text(x,y,'rafsanarahman-06@github',17 if mobile else 20,TEAL,MONO,'font-weight="700"')
-    rows = [('Name','Rafsana Rahman'),('Role','Software Engineering Student'),
-            ('Focus','Full-Stack Development'),('Languages','Java, JavaScript, Python'),
-            ('Frontend','React, Next.js, Tailwind CSS'),('Backend','Express, MongoDB'),
-            ('Desktop','Java Swing'),('Tools','Git, GitHub')]
-    for i,(key,val) in enumerate(rows):
-        yy = y+(i+1)*step+3
-        b += text(x,yy,key+':',12 if mobile else 15,PURPLE,MONO)
-        b += text(x+labelw,yy,val,12 if mobile else 15,INK,MONO)
-    yy = y+9*step+4
-    b += text(x,yy,'GitHub stats',13 if mobile else 15,TEAL,MONO,'font-weight="700"')
-    b += '<!-- STATS_START -->'
-    b += text(x,yy+step,'Public repos: '+str(repos),12 if mobile else 15,MUTED,MONO)
-    b += text(x,yy+2*step,'Contributions / year: '+str(contributions),12 if mobile else 15,INK,MONO)
-    b += '<!-- STATS_END -->'
-    save(name,w,h,'Rafsana Rahman portrait and developer profile',b)
-
-
 def badge(name, label, icon, color):
     b = f'<rect width="150" height="34" rx="8" fill="{PANEL}"/><rect x=".5" y=".5" width="149" height="33" rx="8" fill="none" stroke="{LINE}"/>'
     b += text(12,23,icon,15,color,MONO,'font-weight="700"')
@@ -180,10 +139,11 @@ if __name__ == '__main__':
     repos, contributions = match.groups() if match else ('0', '0')
     hero('banner.svg')
     hero('banner-mobile.svg', True)
-    card('neofetch.svg', repos=repos, contributions=contributions)
-    card('neofetch-mobile.svg', True, repos=repos, contributions=contributions)
+    profile_card.render_status()
     badge('linkedin-badge.svg','LinkedIn','in', '#71b9ff')
     badge('github-badge.svg','GitHub','GH', TEAL)
     badge('email-badge.svg','Email','@', '#ff9fba')
+    badge('facebook-badge.svg','Facebook','f', '#71b9ff')
+    badge('instagram-badge.svg','Instagram','IG', '#f49ac2')
     orbit()
     orbit(True)

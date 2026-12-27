@@ -1,5 +1,6 @@
 """Draws the statistics cards from live GitHub data. Runs daily in GitHub Actions."""
 import json, os, datetime, pathlib, urllib.request, re
+import profile_card
 USER = "rafsanarahman-06"
 OUT = pathlib.Path(__file__).parent
 
@@ -33,7 +34,8 @@ def fetch():
         raise RuntimeError("GitHub could not return the contribution calendar")
     contributions = f'{result["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]:,}'
     user = get(f"https://api.github.com/users/{USER}")
-    return user["public_repos"], contributions, langs
+    user["stars"] = sum(r["stargazers_count"] for r in repos)
+    return user["public_repos"], contributions, langs, user
 
 def draw(repos, contributions, langs, name, w):
     total = sum(langs.values())
@@ -55,15 +57,10 @@ def draw(repos, contributions, langs, name, w):
     (OUT / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{y+24}" viewBox="0 0 {w} {y+24}" role="img" aria-label="{repos} public repositories, {contributions} contributions in the last year"><rect width="{w}" height="{y+24}" rx="14" fill="#0b1026"/>{b}</svg>\n', encoding="utf-8")
 
 def main(data):
-    draw(*data, "stats.svg", 900)
-    draw(*data, "stats-mobile.svg", 420)
-    repos, contributions, _ = data
-    for name in ("neofetch.svg", "neofetch-mobile.svg"):
-        path = OUT / name
-        card = path.read_text(encoding="utf-8")
-        card = re.sub(r"Public repos: [\d,]+", f"Public repos: {repos}", card)
-        card = re.sub(r"Contributions / year: [\d,]+", f"Contributions / year: {contributions}", card)
-        path.write_text(card, encoding="utf-8")
+    repos, contributions, langs, user = data
+    draw(repos, contributions, langs, "stats.svg", 900)
+    draw(repos, contributions, langs, "stats-mobile.svg", 420)
+    profile_card.render(repos, contributions, langs, user)
 
 if __name__ == "__main__":
     main(fetch())

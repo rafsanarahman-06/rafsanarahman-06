@@ -7,6 +7,8 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/rafsana-rahman-363275424"><img src="assets/linkedin-badge.svg" width="120" alt="LinkedIn"></a>
+  <a href="https://www.facebook.com/share/1CMgFWk8zo/"><img src="assets/facebook-badge.svg" width="120" alt="Facebook"></a>
+  <a href="https://www.instagram.com/rafssana._?lqvp=MTZ2NDZrYmhuMjgzMA=="><img src="assets/instagram-badge.svg" width="120" alt="Instagram"></a>
   <a href="mailto:rafsana.rr46@gmail.com"><img src="assets/email-badge.svg" width="120" alt="Email"></a>
   <a href="https://github.com/rafsanarahman-06"><img src="assets/github-badge.svg" width="120" alt="GitHub"></a>
 </p>
@@ -17,7 +19,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/neofetch-mobile.svg">
-  <img src="assets/neofetch.svg" width="100%" alt="Rafsana’s portrait and developer profile in a terminal-style card">
+  <img src="assets/neofetch.svg" width="100%" alt="Rafsana’s developer profile in a terminal-style card">
 </picture>
 
 I’m **Rafsana Rahman**, a software engineering student who enjoys building web and desktop applications. I work with React, Next.js and Express for web development, and Java Swing for desktop projects.
@@ -43,18 +45,20 @@ const rafsana = {
 
 ## <samp>&gt; Right Now</samp>
 
-- 🔨 Building [SkillSwapClub](https://github.com/rafsanarahman-06/SkillSwapClub), a Java Swing application
-- ☕ Practising Java and desktop application development
-- 🌱 Growing as a full-stack developer
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/status-mobile.svg">
+  <img src="assets/status.svg" width="100%" alt="Right now: building MentorLagbe &amp; Blood Donation Management System (Full-Stack Web); learning Java, clean code &amp; software design; improving Applying OOP concepts in Java through my SkillSwap Club project; practicing Data Structures &amp; Object-Oriented Programming; contact rafsana.rr46@gmail.com">
+</picture>
 
 ## <samp>&gt; What I Do</samp>
 
 <table>
 <tr align="center">
-<td width="25%"><h3>🎨</h3><b>Frontend</b><br>React, Next.js, Tailwind CSS</td>
-<td width="25%"><h3>🔌</h3><b>Backend &amp; APIs</b><br>Express, MongoDB</td>
-<td width="25%"><h3>☕</h3><b>Desktop</b><br>Java, Swing</td>
-<td width="25%"><h3>✨</h3><b>Creative Web</b><br>WebGL, animation</td>
+<td width="20%"><h3>🎨</h3><b>Frontend</b><br>React, Next.js, Tailwind CSS</td>
+<td width="20%"><h3>🔌</h3><b>Backend &amp; APIs</b><br>Express, MongoDB</td>
+<td width="20%"><h3>🏆</h3><b>CP</b><br>Competitive Programming</td>
+<td width="20%"><h3>🧩</h3><b>DSA</b><br>Data Structures &amp; Algorithms</td>
+<td width="20%"><h3>☕</h3><b>OOP</b><br>Object-Oriented Programming</td>
 </tr>
 </table>
 
@@ -105,6 +109,8 @@ Java · JavaScript · Python · React · Next.js · Express · MongoDB · Tailwi
 <p align="center">
   Always happy to talk about web development and Java.<br><br>
   <a href="https://www.linkedin.com/in/rafsana-rahman-363275424"><img src="assets/linkedin-badge.svg" width="120" alt="LinkedIn"></a>
+  <a href="https://www.facebook.com/share/1CMgFWk8zo/"><img src="assets/facebook-badge.svg" width="120" alt="Facebook"></a>
+  <a href="https://www.instagram.com/rafssana._?lqvp=MTZ2NDZrYmhuMjgzMA=="><img src="assets/instagram-badge.svg" width="120" alt="Instagram"></a>
   <a href="mailto:rafsana.rr46@gmail.com"><img src="assets/email-badge.svg" width="120" alt="Email"></a>
   <a href="https://github.com/rafsanarahman-06"><img src="assets/github-badge.svg" width="120" alt="GitHub"></a>
 </p>
