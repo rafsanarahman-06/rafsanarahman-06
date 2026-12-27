@@ -3,6 +3,8 @@ from pathlib import Path
 from html import escape
 import math
 import re
+import base64
+from io import BytesIO
 from PIL import Image, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent
@@ -75,34 +77,14 @@ def hero(name, mobile=False):
 
 
 def portrait_art():
-    # The supplied portrait is sampled into colored terminal characters.
-    im = Image.open(HERE / 'avatar.png').convert('RGB')
-    w,h = im.size
-    sx,sy = w/400, h/400
-    mask = Image.new('L', im.size)
-    outline = [(146,112),(169,103),(201,100),(229,110),(248,135),(254,166),
-               (249,198),(238,225),(254,241),(293,259),(317,290),(343,399),
-               (74,399),(86,350),(101,310),(123,273),(157,247),(145,220),(135,184),(136,146)]
-    ImageDraw.Draw(mask).polygon([(int(x*sx),int(y*sy)) for x,y in outline], fill=255)
-    box = (int(70*sx), int(98*sy), int(345*sx), h)
-    im = im.crop(box).resize((130, 96), Image.Resampling.LANCZOS)
-    mask = mask.crop(box).filter(ImageFilter.GaussianBlur(1)).resize((130,96), Image.Resampling.LANCZOS)
-    ramp = ' .:-=+*#%@'
-    out = ['<g font-family="Consolas,Menlo,monospace" font-size="4.6" font-weight="700">']
-    for y in range(96):
-        out.append(f'<text x="0" y="{5+y*4.35:.2f}" xml:space="preserve">')
-        for x in range(130):
-            a = mask.getpixel((x,y))/255
-            if a < .2:
-                continue
-            r,g,b = im.getpixel((x,y))
-            lum = (.2126*r + .7152*g + .0722*b) * a
-            c = ramp[min(9, max(1, int(lum/256*10)))]
-            # Preserve warm skin tones and cool the shadows to match the palette.
-            r,g,b = min(255,int(r*.86+17)), min(255,int(g*.86+15)), min(255,int(b*.86+29))
-            out.append(f'<tspan x="{x*2.76:.2f}" fill="#{r:02x}{g:02x}{b:02x}">{escape(c)}</tspan>')
-        out.append('</text>')
-    return ''.join(out) + '</g>'
+    # Fit the supplied artwork without applying a second character filter.
+    im = Image.open(HERE / 'avatar.png').convert('RGBA')
+    im.thumbnail((700, 800), Image.Resampling.LANCZOS)
+    buffer = BytesIO()
+    im.save(buffer, format='PNG', optimize=True)
+    data = base64.b64encode(buffer.getvalue()).decode('ascii')
+    return (f'<image x="14" y="0" width="350" height="422" '
+            f'preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{data}"/>')
 
 
 def card(name, mobile=False, repos='14', contributions='72'):
