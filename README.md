@@ -79,12 +79,15 @@ A tracker for daily prices of essential goods in Bangladesh, with price changes 
 
 ## <samp>&gt; Tech Stack</samp>
 
-<p align="center"><img src="assets/orbit.svg" width="500" alt="Animated orbit of my Java and web technologies"></p>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/orbit-mobile.svg">
+  <img src="assets/orbit.svg" width="100%" alt="Glowing animated technology badges orbiting SANA">
+</picture>
 
 <details>
 <summary><b>📋 Technologies</b></summary>
 
-Java · JavaScript · Python · React · Next.js · Express · MongoDB · Tailwind CSS · HTML · CSS · Git
+Java · JavaScript · Python · React · Next.js · Express · MongoDB · Tailwind CSS · HTML · CSS · Git · GitHub
 
 </details>
 

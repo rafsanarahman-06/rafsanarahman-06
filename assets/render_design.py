@@ -122,24 +122,56 @@ def badge(name, label, icon, color):
     save(name,150,34,label,b)
 
 
-def orbit():
-    b = f'<rect width="520" height="520" rx="20" fill="{NAVY}"/><g transform="translate(260 260)">'
-    b += f'<circle r="45" fill="#242141" stroke="{PURPLE}" stroke-width="2"/>'
-    b += text(0,7,'</>',23,TEAL,MONO,'text-anchor="middle" font-weight="700"')
-    for radius, duration, direction, color, names in [
-        (105, 50, 1, TEAL, ['Java','React','Next.js','JavaScript']),
-        (204, 75, -1, PURPLE, ['Express','MongoDB','Tailwind','HTML','CSS','Python','Git'])]:
-        b += f'<circle r="{radius}" fill="none" stroke="{color}" stroke-opacity=".38" stroke-dasharray="4 6"/>'
-        b += '<g>' + f'<animateTransform attributeName="transform" type="rotate" from="0" to="{direction*360}" dur="{duration}s" repeatCount="indefinite"/>'
+def orbit(mobile=False):
+    w,h = (440, 470) if mobile else (1000, 550)
+    cx,cy = (220, 229) if mobile else (530, 274)
+    inner,outer,core = (88, 154, 31) if mobile else (139, 220, 49)
+    colors = {
+        'React':'#62d9ff', 'Next.js':'#d4c6ff', 'JavaScript':'#f8cf63',
+        'Express':'#a4edbb', 'Tailwind':'#5ce4ef', 'Java':'#f69b75',
+        'Python':'#f5cc68', 'MongoDB':'#78dc91', 'HTML':'#ff916c',
+        'CSS':'#80b7ff', 'Git':'#ff927d', 'GitHub':'#d7caff'
+    }
+    defs = '''
+      <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1020"/><stop offset="1" stop-color="#13192f"/></linearGradient>
+      <radialGradient id="halo"><stop stop-color="#b69aff" stop-opacity=".85"/><stop offset=".42" stop-color="#9479ff" stop-opacity=".48"/><stop offset="1" stop-color="#785aff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="core" x2="1" y2="1"><stop stop-color="#384773"/><stop offset="1" stop-color="#202849"/></linearGradient>
+      <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#9ca9ef" stroke-opacity=".07"/></pattern>
+    '''
+    for i,c in enumerate(colors.values()):
+        defs += f'<radialGradient id="glow{i}"><stop stop-color="{c}" stop-opacity=".40"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>'
+    b = f'<rect width="{w}" height="{h}" rx="18" fill="url(#bg)"/>'
+    b += f'<rect width="{w}" height="{h}" rx="18" fill="url(#grid)"/><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18" fill="none" stroke="{LINE}"/>'
+    b += text(22 if mobile else 34, 34 if mobile else 44, '// tech stack in orbit', 12 if mobile else 17, MUTED, MONO)
+    b += f'<g transform="translate({cx} {cy})">'
+    b += f'<circle r="{core*2.35:.1f}" fill="url(#halo)"/>'
+    for radius,duration,direction,names in [
+        (inner, 32, 1, ['React','Next.js','JavaScript','Express','Tailwind']),
+        (outer, 48, -1, ['Java','Python','MongoDB','HTML','CSS','Git','GitHub'])]:
+        b += f'<circle r="{radius}" fill="none" stroke="#a595e8" stroke-opacity=".48" stroke-width="1.4" stroke-dasharray="2 7" stroke-linecap="round"/>'
+        b += f'<g><animateTransform attributeName="transform" type="rotate" from="0" to="{direction*360}" dur="{duration}s" repeatCount="indefinite"/>'
         for i,n in enumerate(names):
-            a = 2*math.pi*i/len(names)-math.pi/2
-            x,y = radius*math.cos(a),radius*math.sin(a)
+            angle = 2*math.pi*i/len(names)-math.pi/2
+            x,y = radius*math.cos(angle),radius*math.sin(angle)
+            c = colors[n]
+            index = list(colors).index(n)
+            fs = 10 if mobile else 15
+            width = max(52 if mobile else 74, len(n)*(6.2 if mobile else 9.0)+(23 if mobile else 33))
+            height = 23 if mobile else 32
             b += f'<g transform="translate({x:.2f} {y:.2f})"><g><animateTransform attributeName="transform" type="rotate" from="0" to="{-direction*360}" dur="{duration}s" repeatCount="indefinite"/>'
-            b += f'<rect x="-42" y="-16" width="84" height="32" rx="15" fill="{PANEL}" stroke="{color}"/>'
-            b += text(0,5,n,13,INK,SANS,'text-anchor="middle" font-weight="600"') + '</g></g>'
+            b += f'<ellipse rx="{width*.72:.1f}" ry="{height*1.05:.1f}" fill="url(#glow{index})"/>'
+            b += f'<rect x="{-width/2:.1f}" y="{-height/2:.1f}" width="{width:.1f}" height="{height}" rx="{height/2:.1f}" fill="#18223b" stroke="{c}" stroke-width="1.6"/>'
+            b += f'<circle cx="{-width/2+(9 if mobile else 13):.1f}" cy="0" r="{3 if mobile else 4}" fill="{c}"/>'
+            b += text(4 if mobile else 6, 3.5 if mobile else 5, n, fs, '#f2f1ff', MONO, 'text-anchor="middle" font-weight="700"')
+            b += '</g></g>'
         b += '</g>'
+    b += f'<circle r="{core+4}" fill="none" stroke="#a99aff" stroke-opacity=".40" stroke-width="2"/>'
+    b += f'<circle r="{core}" fill="url(#core)" stroke="#d5caff" stroke-width="2"/>'
+    b += text(0, 7 if mobile else 10, 'SANA', 20 if mobile else 30, '#f1eeff', SANS, 'text-anchor="middle" font-weight="800"')
     b += '</g>'
-    save('orbit.svg',520,520,'Animated technology orbit',b)
+    caption = 'Inner: development · Outer: languages & tools' if mobile else 'Inner: web development  ·  Outer: languages, data & tools'
+    b += text(22 if mobile else 34, h-20 if mobile else h-29, caption, 10 if mobile else 14, MUTED, MONO)
+    save('orbit-mobile.svg' if mobile else 'orbit.svg',w,h,'SANA technology orbit',b,defs)
 
 
 if __name__ == '__main__':
@@ -154,3 +186,4 @@ if __name__ == '__main__':
     badge('github-badge.svg','GitHub','GH', TEAL)
     badge('email-badge.svg','Email','@', '#ff9fba')
     orbit()
+    orbit(True)
