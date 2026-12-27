@@ -1,10 +1,15 @@
 <picture><source media="(max-width: 600px)" srcset="assets/banner-mobile.svg"><img src="assets/banner.svg" width="100%" alt="Rafsana Rahman, software engineering student and full-stack developer in progress"></picture>
 
+<p align="center">
+  <a href="https://www.linkedin.com/in/rafsana-rahman-363275424"><img src="assets/linkedin-badge.svg" alt="LinkedIn" width="136" /></a>
+  <a href="https://github.com/rafsanarahman-06"><img src="assets/github-badge.svg" alt="GitHub" width="136" /></a>
+</p>
+
 I’m a software engineering student building web apps with Next.js, React and Express, and desktop apps in Java.
 
 ## About me
 
-<picture><source media="(max-width: 600px)" srcset="assets/terminal-mobile.svg"><img src="assets/terminal.svg" width="100%" alt="Terminal card with my focus, tools and projects"></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/neofetch-mobile.svg"><img src="assets/neofetch.svg" width="100%" alt="My GitHub avatar rendered as terminal characters alongside my developer profile"></picture>
 
 ## Right now
 
