@@ -1,89 +1,109 @@
-<picture><source media="(max-width: 600px)" srcset="assets/banner-mobile.svg"><img src="assets/banner.svg" width="100%" alt="Rafsana Rahman, software engineering student and full-stack developer in progress"></picture>
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/banner-mobile.svg">
+    <img src="assets/banner.svg" width="100%" alt="Hi, I’m Rafsana Rahman, a software engineering student and aspiring full-stack developer">
+  </picture>
+</p>
 
-I’m a software engineering student building web apps with Next.js, React and Express, and desktop apps in Java.
+<p align="center">
+  <a href="https://www.linkedin.com/in/rafsana-rahman-363275424"><img src="assets/linkedin-badge.svg" width="120" alt="LinkedIn"></a>
+  <a href="mailto:rafsana.rr46@gmail.com"><img src="assets/email-badge.svg" width="120" alt="Email"></a>
+  <a href="https://github.com/rafsanarahman-06"><img src="assets/github-badge.svg" width="120" alt="GitHub"></a>
+</p>
 
----
+<p align="center"><code>Software Engineering Student</code> · <code>Java</code> · <code>Web Development</code></p>
 
-## <samp>&gt; About me</samp>
+## <samp>&gt; About Me</samp>
 
-<picture><source media="(max-width: 600px)" srcset="assets/neofetch-mobile.svg"><img src="assets/neofetch.svg" width="100%" alt="Profile card for Rafsana Rahman"></picture>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/neofetch-mobile.svg">
+  <img src="assets/neofetch.svg" width="100%" alt="Rafsana’s portrait and developer profile in a terminal-style card">
+</picture>
 
-I’m a software engineering student who enjoys building web and desktop apps.
+I’m **Rafsana Rahman**, a software engineering student who enjoys building web and desktop applications. I work with React, Next.js and Express for web development, and Java Swing for desktop projects.
 
-- ⚛️ I build interfaces with **React, Next.js and Tailwind CSS**
-- 🟢 I write APIs with **Express** and store data in **MongoDB**
-- ☕ I make desktop apps with **Java Swing**
+- ⚛️ Build responsive interfaces with **React, Next.js and Tailwind CSS**
+- 🔌 Explore APIs with **Express and MongoDB**
+- ☕ Create desktop applications with **Java Swing**
+- ✨ Experiment with **WebGL** and creative web experiences
 
 <details>
 <summary><b>⚡ rafsana.js</b></summary>
 
 ```javascript
 const rafsana = {
-  role: "Software engineering student",
-  web: ["React", "Next.js", "Express", "MongoDB"],
-  desktop: ["Java", "Swing"],
+  role: "Software Engineering Student",
+  focus: ["Java", "Full-Stack Web Development"],
+  building: "SkillSwapClub",
+  learning: true,
 };
 ```
 
 </details>
 
-## <samp>&gt; Right now</samp>
+## <samp>&gt; Right Now</samp>
 
-<picture><source media="(max-width: 600px)" srcset="assets/now-mobile.svg"><img src="assets/now.svg" width="100%" alt="Building SkillSwapClub, practising Java, growing as a full-stack developer"></picture>
+- 🔨 Building [SkillSwapClub](https://github.com/rafsanarahman-06/SkillSwapClub), a Java Swing application
+- ☕ Practising Java and desktop application development
+- 🌱 Growing as a full-stack developer
 
-## <samp>&gt; What I do</samp>
+## <samp>&gt; What I Do</samp>
 
-<table align="center">
+<table>
 <tr align="center">
 <td width="25%"><h3>🎨</h3><b>Frontend</b><br>React, Next.js, Tailwind CSS</td>
-<td width="25%"><h3>🔌</h3><b>Backend</b><br>Express APIs, MongoDB</td>
-<td width="25%"><h3>☕</h3><b>Desktop</b><br>Java Swing apps</td>
-<td width="25%"><h3>✨</h3><b>Creative web</b><br>WebGL animation</td>
+<td width="25%"><h3>🔌</h3><b>Backend &amp; APIs</b><br>Express, MongoDB</td>
+<td width="25%"><h3>☕</h3><b>Desktop</b><br>Java, Swing</td>
+<td width="25%"><h3>✨</h3><b>Creative Web</b><br>WebGL, animation</td>
 </tr>
 </table>
 
-## <samp>&gt; Featured projects</samp>
+## <samp>&gt; Featured Projects</samp>
 
 ### 📚 BookNook
-An online library where readers browse, share and borrow books, with email and Google sign-in.
-**Next.js, Express, MongoDB**
-[Live site](https://booknook-client-nine-xi.vercel.app/) | [Client code](https://github.com/rafsanarahman-06/booknook-client) | [Server code](https://github.com/rafsanarahman-06/booknook-server)
+An online library where readers browse, share and borrow books, with email and Google sign-in.  
+**Next.js · Express · MongoDB**  
+[Live site](https://booknook-client-nine-xi.vercel.app/) · [Client](https://github.com/rafsanarahman-06/booknook-client) · [Server](https://github.com/rafsanarahman-06/booknook-server)
 
 ### 🤝 SkillSwapClub
-A desktop app where members teach each other skills and pay with time credits.
-**Java Swing**
-[Code](https://github.com/rafsanarahman-06/SkillSwapClub)
+A desktop app where members teach each other skills and pay with time credits.  
+**Java Swing** · [Source code](https://github.com/rafsanarahman-06/SkillSwapClub)
 
 ### 🏋️ FitLog
-A workout library with a daily plan, saved exercises and progress metrics.
-**Next.js, Tailwind CSS, localStorage**
-[Code](https://github.com/rafsanarahman-06/FitLog)
+A workout library with a daily plan, saved exercises and progress metrics.  
+**Next.js · Tailwind CSS · localStorage** · [Source code](https://github.com/rafsanarahman-06/FitLog)
 
 ### 🛒 BazarDor (বাজার দর)
-A tracker for daily prices of essential goods in Bangladesh, with price changes and user accounts.
-**Next.js, Better Auth, Tailwind CSS**
-[Code](https://github.com/rafsanarahman-06/bazardor-assignment7)
+A tracker for daily prices of essential goods in Bangladesh, with price changes and user accounts.  
+**Next.js · Better Auth · Tailwind CSS** · [Source code](https://github.com/rafsanarahman-06/bazardor-assignment7)
 
-## <samp>&gt; Tech stack</samp>
+## <samp>&gt; Tech Stack</samp>
 
-<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/orbit-mobile.svg"><img src="assets/orbit.svg" width="500" alt="Java, JavaScript, React, Next.js, Node.js, Express, MongoDB, Tailwind CSS, HTML and CSS"></picture></p>
+<p align="center"><img src="assets/orbit.svg" width="500" alt="Animated orbit of my Java and web technologies"></p>
 
 <details>
-<summary><b>📋 The same stack as a list</b></summary>
+<summary><b>📋 Technologies</b></summary>
 
-Java, JavaScript, React, Next.js, Node.js, Express, MongoDB, Tailwind CSS, HTML, CSS
+Java · JavaScript · Python · React · Next.js · Express · MongoDB · Tailwind CSS · HTML · CSS · Git
 
 </details>
 
-## <samp>&gt; GitHub activity</samp>
+## <samp>&gt; GitHub Activity</samp>
 
-<picture><source media="(max-width: 600px)" srcset="assets/stats-mobile.svg"><img src="assets/stats.svg" width="100%" alt="GitHub statistics"></picture>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/stats-mobile.svg">
+  <img src="assets/stats.svg" width="100%" alt="GitHub statistics">
+</picture>
 
-<picture><img src="https://raw.githubusercontent.com/rafsanarahman-06/rafsanarahman-06/output/snake.svg" width="100%" alt="Snake eating my contribution graph"></picture>
+<img src="https://raw.githubusercontent.com/rafsanarahman-06/rafsanarahman-06/output/snake.svg" width="100%" alt="Animated contribution snake">
 
-## <samp>&gt; Get in touch</samp>
+## <samp>&gt; Get in Touch</samp>
 
-<p align="center">Always happy to talk about web development and Java.<br><br>
-<a href="https://github.com/rafsanarahman-06"><img src="https://img.shields.io/badge/Follow_on_GitHub-8b5cf6?style=for-the-badge&logo=github&logoColor=white" alt="Follow on GitHub"></a></p>
+<p align="center">
+  Always happy to talk about web development and Java.<br><br>
+  <a href="https://www.linkedin.com/in/rafsana-rahman-363275424"><img src="assets/linkedin-badge.svg" width="120" alt="LinkedIn"></a>
+  <a href="mailto:rafsana.rr46@gmail.com"><img src="assets/email-badge.svg" width="120" alt="Email"></a>
+  <a href="https://github.com/rafsanarahman-06"><img src="assets/github-badge.svg" width="120" alt="GitHub"></a>
+</p>
 
-<picture><source media="(max-width: 600px)" srcset="assets/footer-mobile.svg"><img src="assets/footer.svg" width="100%" alt="Thanks for visiting"></picture>
+<p align="center">Thanks for visiting my profile!</p>

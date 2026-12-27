@@ -1,5 +1,5 @@
 """Draws the statistics cards from live GitHub data. Runs daily in GitHub Actions."""
-import json, os, re, datetime, pathlib, urllib.request
+import json, os, datetime, pathlib, urllib.request, re
 USER = "rafsanarahman-06"
 OUT = pathlib.Path(__file__).parent
 
@@ -18,8 +18,20 @@ def fetch():
             continue
         for name, size in get(r["languages_url"]).items():
             langs[name] = langs.get(name, 0) + size
-    page = get(f"https://github.com/users/{USER}/contributions", api=False)
-    contributions = re.search(r"([\d,]+)\s+contributions?\s+in the last year", page).group(1)
+    token = os.getenv("GITHUB_TOKEN")
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN is required to read contribution totals")
+    query = "query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions}}}}"
+    request = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": query, "variables": {"login": USER}}).encode(),
+        headers={"User-Agent": USER, "Authorization": "Bearer " + token, "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        result = json.load(response)
+    if result.get("errors") or not result.get("data", {}).get("user"):
+        raise RuntimeError("GitHub could not return the contribution calendar")
+    contributions = f'{result["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]:,}'
     user = get(f"https://api.github.com/users/{USER}")
     return user["public_repos"], contributions, langs
 
@@ -45,6 +57,13 @@ def draw(repos, contributions, langs, name, w):
 def main(data):
     draw(*data, "stats.svg", 900)
     draw(*data, "stats-mobile.svg", 420)
+    repos, contributions, _ = data
+    for name in ("neofetch.svg", "neofetch-mobile.svg"):
+        path = OUT / name
+        card = path.read_text(encoding="utf-8")
+        card = re.sub(r"Public repos: [\d,]+", f"Public repos: {repos}", card)
+        card = re.sub(r"Contributions / year: [\d,]+", f"Contributions / year: {contributions}", card)
+        path.write_text(card, encoding="utf-8")
 
 if __name__ == "__main__":
     main(fetch())

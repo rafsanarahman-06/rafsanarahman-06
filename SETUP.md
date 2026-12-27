@@ -1,9 +1,7 @@
-# Setup
+# Profile artwork
 
-1. Create a public repository named exactly `rafsanarahman-06`.
-2. Upload everything in this folder, keeping the folders. `.github` is hidden on some computers, so check it uploaded. If not, use Add file > Create new file and type `.github/workflows/stats.yml`, then the same for `snake.yml`.
-3. In Settings > Actions > General > Workflow permissions, choose "Read and write permissions".
-4. In the Actions tab, run `stats` and `snake` with "Run workflow". The snake appears after its first successful run.
-5. Open your profile on a computer and a phone, in light and dark mode.
+The profile is displayed from `README.md`. Artwork lives in `assets/`.
 
-To change text in the graphics, edit `assets/build.py` and run `python assets/build.py`.
+To regenerate the banner, portrait card, badges and technology orbit locally, install Pillow and run `python assets/render_design.py` from the repository root. The portrait source is `assets/avatar.png`.
+
+The `stats` GitHub Actions workflow refreshes the statistics and portrait-card counts daily. The `snake` workflow refreshes the contribution animation daily. Both can also be run manually from the Actions tab.
