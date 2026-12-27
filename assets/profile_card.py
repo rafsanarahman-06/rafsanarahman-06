@@ -16,17 +16,16 @@ def label(x, y, value, size, color, anchor="start", weight="400"):
             f'font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
 
 
-def render(repos, contributions, langs, user):
+def render(repos, contributions, langs, user, language_text=None):
     total = sum(langs.values())
     top = sorted(langs.items(), key=lambda item: -item[1])[:3]
-    language_text = " · ".join(f"{name} {size / total:.0%}" for name, size in top) if total else "No public language data"
+    if language_text is None:
+        language_text = " · ".join(f"{name} {size / total:.0%}" for name, size in top) if total else "No public language data"
     sections = [
         ("", [("Role", "Software Engineering Student"), ("Kernel", "Node.js (JavaScript runtime)"), ("IDE", "VS Code")]),
         ("", [("Languages.Programming", "JavaScript, Python, Java"), ("Languages.Computer", "HTML, CSS"), ("Languages.Real", "Bangla, English")]),
         ("", [("Stack.Frontend", "React, Next.js, Tailwind CSS"), ("Stack.Backend", "Node.js, Express"), ("Stack.Database", "MongoDB")]),
-        ("Contact", [("Email", "rafsana.rr46@gmail.com"), ("LinkedIn", "rafsana-rahman-363275424"),
-                     ("GitHub", "rafsanarahman-06"), ("Facebook", "facebook.com/share/1CMgFWk8zo/"),
-                     ("Instagram", "rafssana._")]),
+        ("Contact", [("Email", "rafsana.rr46@gmail.com")]),
         ("GitHub Stats", [("Repos", f"{repos}  ·  Stars: {user.get('stars', 0)}"),
                           ("Community", f"Followers: {user.get('followers', 0)}  ·  Following: {user.get('following', 0)}"),
                           ("Top Languages", language_text), ("Contributions / year", str(contributions))]),
